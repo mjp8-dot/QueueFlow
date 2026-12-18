@@ -1,11 +1,15 @@
 from datetime import datetime, timezone
 from uuid import uuid4, UUID
+from typing import TYPE_CHECKING
 
-from sqlmodel import SQLModel, Field
+from sqlmodel import SQLModel, Field, Relationship
+
 from sqlalchemy import Column, DateTime
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 
-
+if TYPE_CHECKING:
+    from app.models.users import User
+    
 class StaffProfiles(SQLModel, table=True):
 
     __tablename__ = "staff_profiles"
@@ -46,3 +50,10 @@ class StaffProfiles(SQLModel, table=True):
             "onupdate": lambda: datetime.now(timezone.utc)
         },
     )
+
+    # relationships
+
+    user: "User" = Relationship(
+        back_populates="staff_profile",
+        sa_relationship_kwargs={"lazy": "selectin"}
+    )   

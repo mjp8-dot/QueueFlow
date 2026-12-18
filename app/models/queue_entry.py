@@ -1,14 +1,17 @@
-# Manages customers who arrive without booking an appointment.
-
+from typing import TYPE_CHECKING, Optional
 from datetime import date, datetime, timezone
 from sqlalchemy import DateTime
 from pydantic.v1 import EmailStr
-from sqlmodel import SQLModel, Field
+from sqlmodel import Relationship, SQLModel, Field
 from uuid import uuid4, UUID
 from sqlalchemy import Column, String
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 
 from app.models.enums import Role, AppointmentStatus, QueueStatus
+
+if TYPE_CHECKING:
+    from app.models.users import User
+
 
 class QueueEntry(SQLModel, table=True):
 
@@ -56,4 +59,11 @@ class QueueEntry(SQLModel, table=True):
     completed_at: datetime | None = Field(
         default=None,
         sa_type=DateTime(timezone=True),
+    )
+
+    # relationships
+
+    customer: "User" = Relationship(
+        back_populates="queue_entries",
+        sa_relationship_kwargs={"lazy": "selectin"}
     )

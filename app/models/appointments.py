@@ -1,7 +1,13 @@
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from app.models.users import User
+
+
 from datetime import datetime, timezone
 from uuid import uuid4, UUID
 
-from sqlmodel import SQLModel, Field
+from sqlmodel import SQLModel, Field, Relationship
 from sqlalchemy import Column, DateTime, CheckConstraint
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 
@@ -53,3 +59,10 @@ class Appointments(SQLModel, table=True):
             "onupdate": lambda: datetime.now(timezone.utc)
         },
     )
+
+    #relationships
+
+    customer : "User" = Relationship(
+        back_populates="appointments",
+        sa_relationship_kwargs={"lazy": "selectin"}
+        )    

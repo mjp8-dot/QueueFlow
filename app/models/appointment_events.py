@@ -1,14 +1,18 @@
 # Maintains a historical record of appointment and queue activity.
-
 from datetime import date, datetime, timezone
 from xmlrpc.client import DateTime
 from pydantic.v1 import EmailStr
-from sqlmodel import SQLModel, Field
+from sqlmodel import SQLModel, Field, Relationship
 from uuid import uuid4, UUID
 from sqlalchemy import Column, String
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 
 from app.models.enums import Role, AppointmentStatus, QueueStatus
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from app.models.users import User
 
 
 class AppointmentEvent(SQLModel, table=True):
@@ -33,4 +37,11 @@ class AppointmentEvent(SQLModel, table=True):
     created_at: datetime = Field(
         default_factory=lambda: datetime.now(timezone.utc),
         nullable=False,
+    )
+
+    #relationships
+
+    customer: "User" = Relationship(
+        back_populates="appointment_events",
+        sa_relationship_kwargs={"lazy": "selectin"}
     )

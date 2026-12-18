@@ -1,7 +1,16 @@
+from typing import TYPE_CHECKING, Optional
+
+if TYPE_CHECKING:
+    from app.models.appointments import Appointments
+    from app.models.staff_profiles import StaffProfiles
+    from app.models.queue_entry import QueueEntry
+    from app.models.appointment_events import AppointmentEvent
+    from app.models.staff_invitations import StaffInvitations
+    
 from datetime import datetime, timezone
 from uuid import uuid4, UUID
 
-from sqlmodel import SQLModel, Field
+from sqlmodel import SQLModel, Field, Relationship
 from sqlalchemy import Column, DateTime, String
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 
@@ -47,4 +56,31 @@ class User(SQLModel, table=True):
         sa_column_kwargs={
             "onupdate": lambda: datetime.now(timezone.utc)
         },
+    )
+
+    #relationships
+
+    appointments : list["Appointments"] = Relationship(
+        back_populates="customer",
+        sa_relationship_kwargs={"lazy": "selectin"}
+        )
+
+    staff_profile : Optional["StaffProfiles"] = Relationship(
+        back_populates="user",
+        sa_relationship_kwargs={"lazy": "selectin"}
+        )
+
+    queue_entries: list["QueueEntry"] = Relationship(
+        back_populates="customer",
+        sa_relationship_kwargs={"lazy": "selectin"}
+        )
+
+    appointment_events: list["AppointmentEvent"] = Relationship(
+        back_populates="customer",
+        sa_relationship_kwargs={"lazy": "selectin"}
+        )
+
+    staff_invitations: list["StaffInvitations"] = Relationship(
+        back_populates="invited_by",
+        sa_relationship_kwargs={"lazy": "selectin"}
     )
