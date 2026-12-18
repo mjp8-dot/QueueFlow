@@ -1,0 +1,59 @@
+# Manages customers who arrive without booking an appointment.
+
+from datetime import date, datetime, timezone
+from sqlalchemy import DateTime
+from pydantic.v1 import EmailStr
+from sqlmodel import SQLModel, Field
+from uuid import uuid4, UUID
+from sqlalchemy import Column, String
+from sqlalchemy.dialects.postgresql import UUID as PGUUID
+
+from app.models.enums import Role, AppointmentStatus, QueueStatus
+
+class QueueEntry(SQLModel, table=True):
+
+    __tablename__ = "queue_entries"
+
+    id : UUID = Field(
+        sa_column=Column(
+            PGUUID(as_uuid=True),
+            primary_key=True,
+            default=uuid4
+        )
+    )
+    customer_id : UUID = Field(foreign_key="users.id", nullable=False)
+    staff_id : UUID = Field(foreign_key="staff_profiles.id", nullable=False)
+    service_id : UUID = Field(foreign_key="services.id", nullable=False)
+
+    queue_entry_date: date = Field(
+        default_factory=lambda: datetime.now(timezone.utc).date(),
+        nullable=False,
+        index=True,
+    )
+
+    token_number : int = Field(..., nullable=False)
+    status: QueueStatus = Field(
+        default=QueueStatus.WAITING,
+        nullable=False,
+    )
+
+    joined_at: datetime = Field(
+        default_factory=lambda: datetime.now(timezone.utc),
+        sa_type=DateTime(timezone=True),
+        nullable=False,
+    )
+
+    called_at: datetime | None = Field(
+        default=None,
+        sa_type=DateTime(timezone=True),
+    )
+
+    started_at: datetime | None = Field(
+        default=None,
+        sa_type=DateTime(timezone=True),
+    )
+
+    completed_at: datetime | None = Field(
+        default=None,
+        sa_type=DateTime(timezone=True),
+    )

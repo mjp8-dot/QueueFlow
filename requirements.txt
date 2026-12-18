@@ -1,0 +1,42 @@
+# ==========================================
+# QUEUEFLOW - BACKEND DEPENDENCIES
+# ==========================================
+
+# 1. Core Framework
+fastapi[standard]
+uvicorn[standard]
+
+# 2. Database & ORM
+sqlmodel
+sqlalchemy
+asyncpg
+
+# 3. Database Migrations
+alembic
+
+# 4. Configuration & Environment Variables
+pydantic
+pydantic-settings
+python-dotenv
+email-validator
+
+# 5. Authentication & Security
+pyjwt
+pwdlib[argon2]
+python-multipart
+
+# 6. Email Integration
+fastapi-mail
+jinja2
+
+# 7. HTTP Client
+httpx
+
+# 8. Testing
+pytest
+pytest-asyncio
+
+# 9. Code Quality & Formatting
+ruff
+
+greenlet
