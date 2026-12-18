@@ -11,6 +11,7 @@ from app.models.enums import Role, AppointmentStatus, QueueStatus
 
 if TYPE_CHECKING:
     from app.models.users import User
+    from app.models.services import Services
 
 
 class QueueEntry(SQLModel, table=True):
@@ -67,3 +68,10 @@ class QueueEntry(SQLModel, table=True):
         back_populates="queue_entries",
         sa_relationship_kwargs={"lazy": "selectin"}
     )
+
+    service : "Services" = Relationship(
+        back_populates="queue_entries",
+        sa_relationship_kwargs={"lazy": "selectin"}
+    )
+
+    

@@ -9,7 +9,8 @@ from sqlalchemy.dialects.postgresql import UUID as PGUUID
 
 if TYPE_CHECKING:
     from app.models.users import User
-    
+    from app.models.services import Services
+
 class StaffProfiles(SQLModel, table=True):
 
     __tablename__ = "staff_profiles"
@@ -55,5 +56,10 @@ class StaffProfiles(SQLModel, table=True):
 
     user: "User" = Relationship(
         back_populates="staff_profile",
+        sa_relationship_kwargs={"lazy": "selectin"}
+    )   
+
+    services: list["Services"] = Relationship(
+        back_populates="staff_profiles",
         sa_relationship_kwargs={"lazy": "selectin"}
     )   

@@ -2,6 +2,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from app.models.users import User
+    from app.models.services import Services
 
 
 from datetime import datetime, timezone
@@ -66,3 +67,8 @@ class Appointments(SQLModel, table=True):
         back_populates="appointments",
         sa_relationship_kwargs={"lazy": "selectin"}
         )    
+
+    service : "Services" = Relationship(
+        back_populates="appointments",
+        sa_relationship_kwargs={"lazy": "selectin"}
+        )

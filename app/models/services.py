@@ -1,11 +1,16 @@
 from datetime import datetime, timezone
 from uuid import uuid4, UUID
 
-from sqlmodel import SQLModel, Field
+from sqlmodel import SQLModel, Field, Relationship
 from sqlalchemy import Column, DateTime
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
+from typing import TYPE_CHECKING
 
-
+if TYPE_CHECKING:
+    from app.models.appointments import Appointments
+    from app.models.queue_entry import QueueEntry
+    from app.models.staff_profiles import StaffProfiles
+    
 class Services(SQLModel, table=True):
 
     __tablename__ = "services"
@@ -41,4 +46,21 @@ class Services(SQLModel, table=True):
         sa_column_kwargs={
             "onupdate": lambda: datetime.now(timezone.utc)
         },
+    )
+
+    #relationships
+
+    appointments: list["Appointments"] = Relationship(
+        back_populates="service",
+        sa_relationship_kwargs={"lazy": "selectin"}
+    )
+
+    queue_entries: list["QueueEntry"] = Relationship(
+        back_populates="service",
+        sa_relationship_kwargs={"lazy": "selectin"}
+    )
+
+    staff_profiles : list["StaffProfiles"] = Relationship(
+        back_populates="service",
+        sa_relationship_kwargs={"lazy": "selectin"}
     )
