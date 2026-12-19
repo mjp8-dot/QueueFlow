@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from app.models.users import User
+    from app.models.appointments import Appointments
 
 
 class AppointmentEvent(SQLModel, table=True):
@@ -42,6 +43,11 @@ class AppointmentEvent(SQLModel, table=True):
     #relationships
 
     customer: "User" = Relationship(
+        back_populates="appointment_events",
+        sa_relationship_kwargs={"lazy": "selectin"}
+    )
+
+    appointment : "Appointments" = Relationship(
         back_populates="appointment_events",
         sa_relationship_kwargs={"lazy": "selectin"}
     )

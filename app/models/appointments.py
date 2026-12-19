@@ -4,6 +4,7 @@ if TYPE_CHECKING:
     from app.models.users import User
     from app.models.services import Services
     from app.models.staff_profiles import StaffProfiles
+    from app.models.appointment_events import AppointmentEvent
 
 from datetime import datetime, timezone
 from uuid import uuid4, UUID
@@ -75,5 +76,10 @@ class Appointments(SQLModel, table=True):
 
     staff_profiles : "StaffProfiles" = Relationship(
         back_populates="appointments",
+        sa_relationship_kwargs={"lazy": "selectin"}
+        ) 
+
+    appointment_events : list["AppointmentEvent"] = Relationship(
+        back_populates="appointment",
         sa_relationship_kwargs={"lazy": "selectin"}
         )
