@@ -14,5 +14,14 @@ class StaffServices(SQLModel, table=True):
 
     __tablename__ = "staff_services"
 
-    staff_id : UUID = Field(primary_key=True,foreign_key="staff_profiles.id", nullable=False)
-    service_id : UUID = Field(foreign_key="services.id", nullable=False)
+    staff_id: UUID = Field(
+        primary_key=True,
+        foreign_key="staff_profiles.id",
+        nullable=False,
+    )
+
+    service_id: UUID = Field(
+        primary_key=True,
+        foreign_key="services.id",
+        nullable=False,
+    )

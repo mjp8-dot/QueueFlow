@@ -1,16 +1,18 @@
 # Purpose: Records periods when staff members are unavailable despite having a normal working schedule.
-
+from typing import TYPE_CHECKING
 from datetime import datetime, timezone
 from datetime import datetime, timezone, time
 
 from pydantic import EmailStr
-from sqlmodel import SQLModel, Field
+from sqlmodel import SQLModel, Field, Relationship
 from uuid import uuid4, UUID
 from sqlalchemy import Column, DateTime, String
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 
 from app.models.enums import Role
 
+if TYPE_CHECKING:
+    from app.models.staff_profiles import StaffProfiles
 
 class StaffAvailabilityExceptions(SQLModel, table=True):
 
@@ -43,3 +45,9 @@ class StaffAvailabilityExceptions(SQLModel, table=True):
         nullable=False,
     )  
 
+    #relationships
+
+    staff_profiles : "StaffProfiles" = Relationship(
+        back_populates="staff_availability_exceptions",
+        sa_relationship_kwargs={"lazy": "selectin"}
+    )

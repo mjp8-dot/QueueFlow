@@ -3,14 +3,19 @@ from uuid import uuid4, UUID
 from typing import TYPE_CHECKING
 
 from sqlmodel import SQLModel, Field, Relationship
-
+from app.models.staff_services import StaffServices
 from sqlalchemy import Column, DateTime
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 
 if TYPE_CHECKING:
     from app.models.users import User
     from app.models.services import Services
-
+    from app.models.appointments import Appointments
+    from app.models.queue_entry import QueueEntry
+    from app.models.staff_working_hours import StaffWorkingHours
+    from app.models.resignation_requests import ResignationRequests
+    from app.models.staff_availability_exceptions import StaffAvailabilityExceptions
+    
 class StaffProfiles(SQLModel, table=True):
 
     __tablename__ = "staff_profiles"
@@ -61,5 +66,31 @@ class StaffProfiles(SQLModel, table=True):
 
     services: list["Services"] = Relationship(
         back_populates="staff_profiles",
+        link_model=StaffServices,
         sa_relationship_kwargs={"lazy": "selectin"}
     )   
+
+    appointments : list["Appointments"] = Relationship(
+        back_populates="staff_profiles",
+        sa_relationship_kwargs={"lazy": "selectin"}
+    )
+
+    queue_entries : list["QueueEntry"] = Relationship(
+        back_populates="staff_profiles",
+        sa_relationship_kwargs={"lazy": "selectin"}
+    )
+
+    staff_working_hours : list["StaffWorkingHours"] = Relationship(
+        back_populates="staff_profiles",
+        sa_relationship_kwargs={"lazy": "selectin"}
+    )
+
+    resignation_requests : list["ResignationRequests"] = Relationship(
+        back_populates="staff_profiles",
+        sa_relationship_kwargs={"lazy": "selectin"}
+    )
+
+    staff_availability : list["StaffAvailability"] = Relationship( 
+        back_populates="staff_profiles",
+        sa_relationship_kwargs={"lazy": "selectin"}
+    )

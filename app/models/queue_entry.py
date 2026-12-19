@@ -12,7 +12,7 @@ from app.models.enums import Role, AppointmentStatus, QueueStatus
 if TYPE_CHECKING:
     from app.models.users import User
     from app.models.services import Services
-
+    from app.models.staff_profiles import StaffProfiles
 
 class QueueEntry(SQLModel, table=True):
 
@@ -74,4 +74,7 @@ class QueueEntry(SQLModel, table=True):
         sa_relationship_kwargs={"lazy": "selectin"}
     )
 
-    
+    staff_profiles : "StaffProfiles" = Relationship(
+        back_populates="queue_entries",
+        sa_relationship_kwargs={"lazy": "selectin"}
+    )

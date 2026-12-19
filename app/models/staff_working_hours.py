@@ -3,15 +3,19 @@
 from datetime import datetime, timezone
 from datetime import datetime, timezone, time
 from pydantic.v1 import EmailStr
-from sqlmodel import SQLModel, Field
+from sqlmodel import SQLModel, Field, Relationship
 from uuid import uuid4, UUID
 from sqlalchemy import Column, DateTime, String
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 
 from app.models.enums import Role
 
+from typing import TYPE_CHECKING
 
-class staffWorkingHours(SQLModel, table=True):
+if TYPE_CHECKING:
+    from app.models.staff_profiles import StaffProfiles
+
+class StaffWorkingHours(SQLModel, table=True):
 
     __tablename__ = "staff_working_hours"
 
@@ -45,4 +49,9 @@ class staffWorkingHours(SQLModel, table=True):
         nullable=False,
     )
 
+    #relationships
 
+    staff_profiles : "StaffProfiles" = Relationship(
+        back_populates="staff_working_hours",
+        sa_relationship_kwargs={"lazy": "selectin"}
+    )

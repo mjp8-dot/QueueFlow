@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 from uuid import uuid4, UUID
-
+from app.models.staff_services import StaffServices
 from sqlmodel import SQLModel, Field, Relationship
 from sqlalchemy import Column, DateTime
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
@@ -61,6 +61,7 @@ class Services(SQLModel, table=True):
     )
 
     staff_profiles : list["StaffProfiles"] = Relationship(
-        back_populates="service",
+        back_populates="services",
+        link_model=StaffServices,
         sa_relationship_kwargs={"lazy": "selectin"}
     )
