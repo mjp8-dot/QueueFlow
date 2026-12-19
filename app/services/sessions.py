@@ -4,7 +4,7 @@ import os
 
 from sqlmodel import SQLModel  
 
-from app.models import appointment_events, appointments, organization_operating_hours, queue_entry, resignation_requests, services, staff_availability_exceptions, staff_invitations, staff_profiles, staff_services, staff_working_hours, users
+from app.models import appointment_events, appointments, organization_operating_hours, queue_entry, resignation_requests, services, staff_availability_exceptions, staff_invitations, staff_profiles, staff_services, staff_working_hours, users, jti_blacklist
 
 load_dotenv()  # Load environment variables from .env file
 

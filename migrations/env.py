@@ -28,6 +28,7 @@ from app.models import (
     staff_services,
     staff_working_hours,
     users,
+    jti_blacklist
 )
 
 # 3. Alembic configuration
