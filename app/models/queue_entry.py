@@ -13,7 +13,8 @@ if TYPE_CHECKING:
     from app.models.users import User
     from app.models.services import Services
     from app.models.staff_profiles import StaffProfiles
-
+    from app.models.appointment_events import AppointmentEvent
+    
 class QueueEntry(SQLModel, table=True):
 
     __tablename__ = "queue_entries"
@@ -76,5 +77,10 @@ class QueueEntry(SQLModel, table=True):
 
     staff_profiles : "StaffProfiles" = Relationship(
         back_populates="queue_entries",
+        sa_relationship_kwargs={"lazy": "selectin"}
+    )
+
+    appointment_events : list["AppointmentEvent"] = Relationship(
+        back_populates="queue_entry",
         sa_relationship_kwargs={"lazy": "selectin"}
     )

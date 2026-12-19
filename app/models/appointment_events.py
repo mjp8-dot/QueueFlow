@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from app.models.users import User
     from app.models.appointments import Appointments
-
+    from app.models.queue_entry import QueueEntry
 
 class AppointmentEvent(SQLModel, table=True):
 
@@ -48,6 +48,11 @@ class AppointmentEvent(SQLModel, table=True):
     )
 
     appointment : "Appointments" = Relationship(
+        back_populates="appointment_events",
+        sa_relationship_kwargs={"lazy": "selectin"}
+    )
+
+    queue_entry : "QueueEntry" | None = Relationship(
         back_populates="appointment_events",
         sa_relationship_kwargs={"lazy": "selectin"}
     )
