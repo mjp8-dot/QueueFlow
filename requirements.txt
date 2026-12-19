@@ -41,4 +41,4 @@ ruff
 
 greenlet
 
-passlib
+passlib[bcrypt]

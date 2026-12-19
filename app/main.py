@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from app.services import lifespan
 from app.routes.auth.register import auth_router
+from app.routes.auth.login import login_router
+from app.routes.auth.me import me_router
 
 app = FastAPI(title="QueueFlow", 
         lifespan=lifespan.lifespan
@@ -8,4 +10,6 @@ app = FastAPI(title="QueueFlow",
 
 
 app.include_router(auth_router)
+app.include_router(login_router)
+app.include_router(me_router)
 

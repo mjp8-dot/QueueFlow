@@ -9,7 +9,7 @@ from app.models.schemas.auth import UserRegister, UserRead
 from app.services.sessions import get_session
 from app.models.users import User
 from passlib.context import CryptContext
-
+from rich import print
 
 auth_router = APIRouter(
     prefix="/auth",
@@ -44,10 +44,7 @@ async def register_user(
         )
 
     # Hash the password without blocking the event loop
-    hashed_password = await run_in_threadpool(
-        pwd_context.hash,
-        user.password
-    )
+    hashed_password = pwd_context.hash(user.password)
 
     # Create a new user instance
     new_user = User(
@@ -61,6 +58,8 @@ async def register_user(
     try:
         await session.commit()
         await session.refresh(new_user)
+        print(f"[green]User registered successfully: {new_user.email}[/green]")
+
 
     except IntegrityError:
         await session.rollback()
