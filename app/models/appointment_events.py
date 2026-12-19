@@ -43,7 +43,8 @@ class AppointmentEvent(SQLModel, table=True):
         back_populates="appointment_events",
         sa_relationship_kwargs={"lazy": "selectin"},
     )
-    queue_entry: "QueueEntry | None" = Relationship(
+    # The FK is nullable; keep the forward reference as a plain class name.
+    queue_entry: "QueueEntry" = Relationship(
         back_populates="appointment_events",
         sa_relationship_kwargs={"lazy": "selectin"},
     )
