@@ -65,3 +65,5 @@ class Services(SQLModel, table=True):
         link_model=StaffServices,
         sa_relationship_kwargs={"lazy": "selectin"}
     )
+
+    

@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from app.models.staff_working_hours import StaffWorkingHours
     from app.models.resignation_requests import ResignationRequests
     from app.models.staff_availability_exceptions import StaffAvailabilityExceptions
-    
+
 class StaffProfiles(SQLModel, table=True):
 
     __tablename__ = "staff_profiles"
@@ -90,7 +90,7 @@ class StaffProfiles(SQLModel, table=True):
         sa_relationship_kwargs={"lazy": "selectin"}
     )
 
-    staff_availability : list["StaffAvailability"] = Relationship( 
+    staff_availability : list["StaffAvailabilityExceptions"] = Relationship( 
         back_populates="staff_profiles",
         sa_relationship_kwargs={"lazy": "selectin"}
     )
