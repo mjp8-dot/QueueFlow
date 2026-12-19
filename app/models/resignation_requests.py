@@ -55,5 +55,8 @@ class ResignationRequests(SQLModel, table=True):
 
     staff_profiles: "StaffProfiles" = Relationship(
         back_populates="resignation_requests",
-        sa_relationship_kwargs={"lazy": "selectin"}
+        sa_relationship_kwargs={
+            "lazy": "selectin",
+            "foreign_keys": "[ResignationRequests.staff_id]"
+        }
     )

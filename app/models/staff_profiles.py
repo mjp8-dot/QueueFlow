@@ -85,11 +85,13 @@ class StaffProfiles(SQLModel, table=True):
         sa_relationship_kwargs={"lazy": "selectin"}
     )
 
-    resignation_requests : list["ResignationRequests"] = Relationship(
+    resignation_requests: list["ResignationRequests"] = Relationship(
         back_populates="staff_profiles",
-        sa_relationship_kwargs={"lazy": "selectin"}
+        sa_relationship_kwargs={
+            "lazy": "selectin",
+            "foreign_keys": "[ResignationRequests.staff_id]"
+        }
     )
-
     staff_availability : list["StaffAvailabilityExceptions"] = Relationship( 
         back_populates="staff_profiles",
         sa_relationship_kwargs={"lazy": "selectin"}

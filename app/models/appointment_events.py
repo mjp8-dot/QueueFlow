@@ -52,7 +52,7 @@ class AppointmentEvent(SQLModel, table=True):
         sa_relationship_kwargs={"lazy": "selectin"}
     )
 
-    queue_entry : "QueueEntry" | None = Relationship(
+    queue_entry : "QueueEntry" = Relationship(
         back_populates="appointment_events",
         sa_relationship_kwargs={"lazy": "selectin"}
     )
