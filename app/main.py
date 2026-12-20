@@ -4,6 +4,7 @@ from app.routes.auth.register import auth_router
 from app.routes.auth.login import login_router
 from app.routes.auth.me import me_router
 from app.routes.auth.logout import logout_router
+from app.routes.admin.promote import admin_promote_router
 
 app = FastAPI(title="QueueFlow", 
         lifespan=lifespan.lifespan
@@ -14,4 +15,4 @@ app.include_router(auth_router)
 app.include_router(login_router)
 app.include_router(me_router)
 app.include_router(logout_router)
-
+app.include_router(admin_promote_router)
