@@ -42,3 +42,7 @@ ruff
 greenlet
 
 passlib[bcrypt]
+
+itsdangerous
+
+pathlib
