@@ -40,6 +40,8 @@ class StaffProfiles(SQLModel, table=True):
         sa_column_kwargs={"onupdate": lambda: datetime.now(timezone.utc)},
     )
 
+    #relationships
+
     user: "User" = Relationship(
         back_populates="staff_profile",
         sa_relationship_kwargs={"lazy": "selectin"},
